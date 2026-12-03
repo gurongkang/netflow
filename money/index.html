@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Money Tracker – Track Spending, Income, and Budgets</title>
+  <meta name="description" content="Smart Money Tracker is a simple Android wallet for expenses, income, loans, and budgets. Records stay on your device. No account required." />
+  <link rel="icon" type="image/png" href="/money/icons/ic_launcher-playstore.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #2F5AEB;
+      --blue-dark: #1d4ed8;
+      --blue-light: #eff6ff;
+      --indigo: #4C7BFF;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(0,0,0,.08);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; min-height: 64px; gap: 20px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 18px; min-width: 0; line-height: 1.3; }
+    .nav-logo .logo-icon { width: 36px; height: 36px; flex-shrink: 0; object-fit: contain; border-radius: 22%; display: block; }
+    .nav-links { display: flex; gap: 24px; list-style: none; flex-shrink: 0; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta { flex-shrink: 0; white-space: nowrap; background: var(--blue); color: white; padding: 9px 20px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .hero { background: linear-gradient(160deg, #eef2ff 0%, #eff6ff 50%, #fff7ed 100%); padding: 96px 24px 80px; text-align: center; }
+    .hero h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 800; line-height: 1.15; letter-spacing: -1px; max-width: 780px; margin: 0 auto 20px; }
+    .hero h1 span { color: var(--blue); }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 560px; margin: 0 auto 40px; }
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--blue); color: white; padding: 14px 28px; border-radius: 10px; text-decoration: none; font-size: 16px; font-weight: 600; box-shadow: 0 4px 14px rgba(47,90,235,.35); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: white; color: var(--text); padding: 14px 28px; border-radius: 10px; text-decoration: none; font-size: 16px; font-weight: 600; border: 1px solid var(--border); }
+    .hero-icon { margin: 48px auto 0; width: 120px; height: 120px; border-radius: 22%; box-shadow: 0 20px 60px rgba(0,0,0,.12); }
+    section { padding: 80px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 13px; font-weight: 700; color: var(--blue); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+    .section-title { font-size: clamp(28px, 3.5vw, 42px); font-weight: 800; line-height: 1.2; letter-spacing: -.5px; margin-bottom: 14px; }
+    .section-desc { font-size: 17px; color: var(--muted); max-width: 560px; }
+    .section-head { margin-bottom: 52px; }
+    .section-head.center { text-align: center; }
+    .section-head.center .section-desc { margin: 0 auto; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .feature-card { background: #f9fafb; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+    .feature-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { font-size: 15px; color: var(--muted); }
+    #how { background: #f9fafb; }
+    .steps { display: flex; flex-direction: column; gap: 0; max-width: 680px; }
+    .step { display: flex; gap: 24px; position: relative; padding-bottom: 40px; }
+    .step:last-child { padding-bottom: 0; }
+    .step-num { flex-shrink: 0; width: 42px; height: 42px; background: var(--blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .step-body h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; padding-top: 8px; }
+    .step-body p { font-size: 15px; color: var(--muted); }
+    #privacy { background: white; }
+    .privacy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .privacy-card { display: flex; gap: 16px; padding: 22px; background: var(--blue-light); border-radius: var(--radius); }
+    .privacy-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .privacy-card p { font-size: 14px; color: var(--muted); }
+    #download { background: linear-gradient(160deg, #eef2ff 0%, #eff6ff 100%); text-align: center; }
+    .google-play-btn { display: inline-flex; align-items: center; gap: 12px; background: #111827; color: white; padding: 14px 28px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 16px; margin-top: 32px; }
+    .google-play-btn svg { width: 24px; height: 24px; }
+    footer { background: #111827; color: #9ca3af; padding: 48px 24px 32px; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 32px; margin-bottom: 40px; }
+    .footer-brand { max-width: 320px; }
+    .footer-brand .nav-logo { color: white; }
+    .footer-brand p { font-size: 14px; color: #6b7280; margin-top: 10px; }
+    .footer-links h4 { color: white; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: #9ca3af; text-decoration: none; font-size: 14px; }
+    .footer-links a:hover { color: white; }
+    .footer-bottom { border-top: 1px solid #1f2937; padding-top: 24px; font-size: 13px; }
+    @media (max-width: 1000px) { .nav-links { display: none; } }
+    @media (max-width: 680px) {
+      .nav-inner { padding: 10px 16px; }
+      .hero { padding-top: 64px; }
+      .footer-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/money/" class="nav-logo">
+      <img class="logo-icon" src="/money/icons/ic_launcher-playstore.png" alt="" width="36" height="36" />
+      <span>Smart Money Tracker</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#download">Download</a></li>
+    </ul>
+    <a href="#download" class="nav-cta">Get the App</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Know Where Your<br><span>Money Goes</span></h1>
+  <p>Smart Money Tracker helps you record expenses, income, and loans, set budgets, and review statistics. Your records stay on your phone. No account required.</p>
+  <div class="hero-actions">
+    <a href="#download" class="btn-primary">Download Free</a>
+    <a href="/money/privacy_policy.html" class="btn-secondary">Privacy Policy</a>
+  </div>
+  <img class="hero-icon" src="/money/icons/ic_launcher-playstore.png" alt="Smart Money Tracker app icon" width="120" height="120" />
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">Features</div>
+      <h2 class="section-title">A clear wallet on your phone</h2>
+      <p class="section-desc">Track daily spending, plan budgets, and see monthly and yearly totals in one place.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>Expenses, income, and loans</h3>
+        <p>Log amounts with categories, dates, and notes. Keep borrowing and lending separate from everyday spending.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Budgets</h3>
+        <p>Set category budgets and see how much you have used as you add new expenses.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Statistics</h3>
+        <p>Review monthly charts and yearly summaries so patterns in spending are easier to spot.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Currency and language</h3>
+        <p>Choose the currency symbol and language that match how you record money.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Optional reminders</h3>
+        <p>Turn on notifications if you want a nudge to review or add records. Tracking still works with reminders off.</p>
+      </div>
+      <div class="feature-card">
+        <h3>On-device records</h3>
+        <p>Ledger data is stored locally. The current version does not create an account or upload your transactions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">Start in three steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Install and pick language</h3>
+          <p>Download Smart Money Tracker, choose your language, and follow the short intro.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Set your currency</h3>
+          <p>Select the currency you use day to day. Amounts are stored on the device.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Add your first record</h3>
+          <p>Enter an expense, income, or loan. Add budgets when you are ready, and optionally enable reminders.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="container">
+    <div class="section-head center">
+      <div class="section-label">Privacy &amp; Permissions</div>
+      <h2 class="section-title">What the App uses</h2>
+      <p class="section-desc">The current version keeps your ledger on the device and does not include advertising SDKs.</p>
+    </div>
+    <div class="privacy-grid">
+      <div class="privacy-card">
+        <div>
+          <h4>Local storage</h4>
+          <p>Transactions, budgets, language, and currency stay on your phone until you clear App data or uninstall.</p>
+        </div>
+      </div>
+      <div class="privacy-card">
+        <div>
+          <h4>Notifications</h4>
+          <p>Optional. Used only if you enable reminders to prompt you to review or add records.</p>
+        </div>
+      </div>
+      <div class="privacy-card">
+        <div>
+          <h4>Run at startup</h4>
+          <p>Used to restore reminder scheduling after a reboot when reminders are on.</p>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:32px; font-size:14px; color:var(--muted);">
+      Read our full <a href="/money/privacy_policy.html" style="color:var(--blue);">Privacy Policy</a> and <a href="/money/terms_of_service.html" style="color:var(--blue);">Terms of Service</a>.
+    </p>
+  </div>
+</section>
+
+<section id="download">
+  <div class="container">
+    <img src="/money/icons/ic_launcher-playstore.png" alt="Smart Money Tracker app icon" width="80" height="80" style="border-radius:22%; margin-bottom:20px;" />
+    <div class="section-label">Download</div>
+    <h2 class="section-title">Track money on your terms</h2>
+    <p class="section-desc" style="margin:0 auto;">Free to download. No account required. Works on Android 7.0 and above.</p>
+    <a href="https://play.google.com/store/apps/details?id=com.netflowlife.smart.money.tracker" class="google-play-btn" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3.18 23.76a2 2 0 0 1-.68-.64 2 2 0 0 1-.3-1.08V2c0-.39.1-.75.3-1.08a2 2 0 0 1 .68-.64L13.8 11.94 3.18 23.76zm14.96-8.66L5.1 22.22l9.5-9.5 3.54 2.38zm2.56-1.72c.48.28.8.7.8 1.22 0 .52-.32.94-.8 1.22l-2.88 1.9-3.9-3.9 3.9-3.9 2.88 1.46zM5.1 1.78l13.04 7.12-3.54 2.38L5.1 1.78z"/>
+      </svg>
+      Get it on Google Play
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/money/" class="nav-logo">
+          <img class="logo-icon" src="/money/icons/ic_launcher-playstore.png" alt="" width="36" height="36" />
+          <span>Smart Money Tracker</span>
+        </a>
+        <p>A simple Android wallet for expenses, income, loans, and budgets.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/money/privacy_policy.html">Privacy Policy</a></li>
+          <li><a href="/money/terms_of_service.html">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:gurk2011@sohu.com">gurk2011@sohu.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Smart Money Tracker. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
